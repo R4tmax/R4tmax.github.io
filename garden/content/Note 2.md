@@ -1,5 +1,5 @@
 +++
-title = "note2'"
+title = "note2"
 slug = "fml"
 date = 2026-11-11
 +++

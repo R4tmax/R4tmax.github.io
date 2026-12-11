@@ -1,5 +1,5 @@
 +++
-title = "hello world'"
+title = "hello world"
 slug = "hello"
 date = 2026-11-12
 +++
