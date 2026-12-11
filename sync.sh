@@ -60,7 +60,8 @@ for md_file in content_dir.rglob("*.md"):
             resolved = (md_file.parent / path_part).resolve()
             try:
                 rel_to_content = resolved.relative_to(content_dir.resolve()).as_posix()
-                zola_target = f"@/{rel_to_content}" + (f"#{anchor}" if sep else "")
+                encoded_path = urllib.parse.quote(rel_to_content, safe="/")
+                zola_target = f"@/{encoded_path}" + (f"#{anchor}" if sep else "")
                 return f"{prefix}({zola_target})"
             except ValueError:
                 pass
