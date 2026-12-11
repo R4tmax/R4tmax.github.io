@@ -1,5 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$', right: '$', display: false }
+    ],
+    throwOnError: false
+  });"></script>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,5 +40,34 @@
 <main class="container">
     {% block content %}{% endblock content %}
 </main>
+
+
+
+<script>
+    document.querySelectorAll("pre").forEach((pre) => {
+        const code = pre.querySelector("code");
+        if (!code) return;
+
+        const langClass = [...code.classList].find((c) => c.startsWith("language-"));
+        if (langClass) {
+            pre.dataset.lang = langClass.replace(/^language-/, "");
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(code.innerText);
+                btn.textContent = "Copied";
+                setTimeout(() => (btn.textContent = "Copy"), 1500);
+            } catch {
+                btn.textContent = "Error";
+            }
+        });
+        pre.appendChild(btn);
+    });
+</script>
 </body>
 </html>
