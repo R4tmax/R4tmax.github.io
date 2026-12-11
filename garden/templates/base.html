@@ -41,10 +41,10 @@
     {% block content %}{% endblock content %}
 </main>
 
-
-
 <script>
     document.querySelectorAll("pre").forEach((pre) => {
+        if (pre.closest(".code-block")) return;
+
         const code = pre.querySelector("code");
         if (!code) return;
 
@@ -53,21 +53,38 @@
             pre.dataset.lang = langClass.replace(/^language-/, "");
         }
 
+        const wrapper = document.createElement("div");
+        wrapper.className = "code-block";
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "copy-btn";
         btn.textContent = "Copy";
+        btn.setAttribute("aria-label", "Copy code to clipboard");
+
         btn.addEventListener("click", async () => {
             try {
-                await navigator.clipboard.writeText(code.innerText);
+                const clone = code.cloneNode(true);
+                clone.querySelectorAll(".giallo-ln").forEach((ln) => ln.remove());
+                await navigator.clipboard.writeText(clone.textContent.trimEnd());
+
                 btn.textContent = "Copied";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
+                btn.classList.add("is-copied");
+                setTimeout(() => {
+                    btn.textContent = "Copy";
+                    btn.classList.remove("is-copied");
+                }, 1500);
             } catch {
                 btn.textContent = "Error";
+                setTimeout(() => (btn.textContent = "Copy"), 1500);
             }
         });
-        pre.appendChild(btn);
+
+        wrapper.appendChild(btn);
     });
 </script>
+
 </body>
 </html>
