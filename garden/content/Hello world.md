@@ -1,6 +1,1 @@
-+++
-title = "My first post"
-date = 2026-12-10
-+++
-
-SSG test
+SSG test see [Note 2](Note%202.md)
