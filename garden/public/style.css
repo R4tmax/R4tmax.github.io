@@ -1,0 +1,29 @@
+:root {
+    --bg: #111317;
+    --fg: #e6e8ec;
+    --muted: #9aa0a6;
+    --accent: #7aa2f7;
+    --border: #2a2f3a;
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    max-width: 72ch;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; }
+
+/* Obsidian / GitHub callouts */
+.markdown-alert {
+    border-left: 4px solid var(--accent);
+    padding: 0.5rem 1rem;
+    margin: 1.25rem 0;
+    background: rgba(122, 162, 247, 0.08);
+}
